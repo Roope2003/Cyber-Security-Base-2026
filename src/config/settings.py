@@ -69,7 +69,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'src.config.wsgi.application'
 
-
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
