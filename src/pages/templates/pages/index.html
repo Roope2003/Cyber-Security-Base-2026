@@ -33,9 +33,14 @@
         <h2> Upload a cat </h2>
         <form action='upload/' method="POST" enctype="multipart/form-data">
         {% csrf_token %}
+        <p>
+            <label for="title">Image title:</label>
             <input type ="text" name = "title">
+        </p>
+        <p>
+            <label for="title">Image:</label>
             <input type = "file" name = "image" accept="image/*">
-
+        </p>
             <input type="submit" value="Upload"/>
 
 
