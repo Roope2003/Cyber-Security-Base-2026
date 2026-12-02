@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Cat gallery</title>
+    </head>
+
+
+    <body>
+		<h1>Cat gallery</h1>
+
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+
+
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+		
+        <h2>Your cats</h2>
+
+		{% for i in images %}
+        <h3>{{ i.title }}</h3>
+		<img src ="{{i.image.url}}" alt="{{i.title}}" width ="300"> 
+        </br>
+		
+		</br>
+
+		{% endfor %}
+
+        <h2> Upload a cat </h2>
+        <form action='upload/' method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+            <input type ="text" name = "title">
+            <input type = "file" name = "image" accept="image/*">
+
+            <input type="submit" value="Upload"/>
+
+
+
+
+    </body>
+
+
+    </body>
+</html>
