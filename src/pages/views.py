@@ -86,7 +86,7 @@ def deleteView(request):
     
     #A02 Cryptographic failures 
     #solution is to check that hashed password is the same as the one given
-    #The to fix uncomment the following:
+    #The to fix uncomment the following and remember to also look at uploadView:
     if password != photo.secret_delete_password:  #comment this
     #if not check_password(password, photo.secret_delete_password):  #uncomment this
 
@@ -97,13 +97,9 @@ def deleteView(request):
         
         return redirect("/")
 
-    #A02 Cryptographic failures 
-    #solution is to check that hashed password is the same as the one given
-    #The to fix uncomment the following:
-    #if not check_password(password, photo.secret_delete_password):
-
-
-    
-    
     photo.delete()
     return redirect("/")
+
+#Note:When switching to fixed version on A02, 
+# passwords previously stored in plaintext will cease to work
+#I recommend posting a new picture to test fix.
