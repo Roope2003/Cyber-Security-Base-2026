@@ -151,3 +151,5 @@ AXES_ENABLED = False #remove or turn into comment
 
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=1)
+
+#fix is to enable Django axes, that checks and enforces a timeout for multiple log in failures

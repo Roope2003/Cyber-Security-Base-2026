@@ -6,18 +6,24 @@ from PIL import Image, UnidentifiedImageError
 from django.contrib.auth.hashers import make_password, check_password
 from django.db import connection
 
+import logging
 
 # Create your views here.
+
+
+logger = logging.getLogger("django.security")
 
 @login_required
 def uploadView(request):
     title = request.POST.get("title","").strip()
     image = request.FILES.get("image")
     password = request.POST.get("secret_delete_password")
+    
     #A02 Cryptographic failures 
     #The fix:
     #password = make_password(request.POST.get("secret_delete_password"))
     #hash the password instead of storing in plaintext
+    
     if image == None:
         return HttpResponseBadRequest("No image provided")
     try:
@@ -77,13 +83,26 @@ def deleteView(request):
         return redirect("/")
     
     password = request.POST.get("secret_delete_password","")
-    if password != photo.secret_delete_password:
-        return redirect("/")
+    
     #A02 Cryptographic failures 
-    #The fix:
+    #solution is to check that hashed password is the same as the one given
+    #The to fix uncomment the following:
+    if password != photo.secret_delete_password:  #comment this
+    #if not check_password(password, photo.secret_delete_password):  #uncomment this
+
+        #A09  Security Logging and Monitoring Failures 
+        # solution is to start a logger
+        #Fix:
+        #logger.warning("Failed delete attempt: user=%s photo=%s", request.user.id, photo.id) #uncomment this line
+        
+        return redirect("/")
+
+    #A02 Cryptographic failures 
+    #solution is to check that hashed password is the same as the one given
+    #The to fix uncomment the following:
     #if not check_password(password, photo.secret_delete_password):
-        #return redirect("/")
-    #check that hashed password is the same as the one given
+
+
     
     
     photo.delete()
