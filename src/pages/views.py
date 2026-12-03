@@ -1,10 +1,7 @@
-from django.http import HttpResponse, HttpResponseBadRequest, FileResponse
+from django.http import  HttpResponseBadRequest, FileResponse
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
 from .models import CatPhoto
-from django.views.decorators.csrf import csrf_exempt
-from django.db.models import Q
 from PIL import Image, UnidentifiedImageError
 from django.contrib.auth.hashers import make_password, check_password
 # Create your views here.
