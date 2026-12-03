@@ -18,7 +18,14 @@
 			{% csrf_token %}
             <input type="submit" value="Logout"/>
         </form>
-		
+        <h2>Search cats</h2>
+
+        <form action="/" method="GET">
+            <input type="text" name="q" placeholder="Search by title">
+            <input type="submit" value="Search">
+        </form>
+
+
         <h2>Your cats</h2>
 
 		{% for i in images %}

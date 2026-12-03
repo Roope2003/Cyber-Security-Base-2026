@@ -4,7 +4,11 @@ from django.shortcuts import render, redirect
 from .models import CatPhoto
 from PIL import Image, UnidentifiedImageError
 from django.contrib.auth.hashers import make_password, check_password
+from django.db import connection
+
+
 # Create your views here.
+
 @login_required
 def uploadView(request):
     title = request.POST.get("title","").strip()
@@ -29,7 +33,25 @@ def uploadView(request):
 
 @login_required
 def homePageView(request):
-    images = CatPhoto.objects.filter(owner=request.user)
+    query = request.GET.get("q","")
+    
+    with connection.cursor() as cursor:
+        #A03 vunerability:
+        cursor.execute(f"SELECT id FROM pages_catphoto WHERE owner_id = {request.user.id} and title LIKE '%{query}%'")
+        #remove or change the line above into a comment
+        
+        
+        #A03 Injection
+        #The fix:
+        #cursor.execute("SELECT id FROM pages_catphoto WHERE owner_id = %s and title LIKE %s",[request.user.id, f"%{query}%"])
+        #switching to a parameterizer query to prevent an SQL injection
+        results = cursor.fetchall()
+        
+        image_ids=[]
+        
+        for i in results:
+            image_ids.append(i[0])
+    images = CatPhoto.objects.filter(id__in=image_ids)
     return render(request, 'pages/index.html', {'images':images})
 
 
