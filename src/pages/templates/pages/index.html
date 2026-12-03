@@ -24,11 +24,20 @@
 		{% for i in images %}
         <h3>{{ i.title }}</h3>
 		<img src="{% url 'image' i.id %}" alt="{{ i.title }}" width="300"> 
+
+        <form action="/delete/" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ i.id }}">
+        <input type="password" name="secret_delete_password" placeholder="Deletion password" required>
+        <input type="submit" value="Delete">
+    </form>
         </br>
 		
-		</br>
 
-		{% endfor %}
+        {% empty %}
+            <p>You have no uploads</p>
+        {% endfor %}
+
 
         <h2> Upload a cat </h2>
         <form action='upload/' method="POST" enctype="multipart/form-data">
@@ -40,6 +49,11 @@
         <p>
             <label for="title">Image:</label>
             <input type = "file" name = "image" accept="image/*">
+        </p>
+
+        <p> 
+            <label for='password'> Deleting password:</label>
+            <input type="password" id ="password" name="secret_delete_password" required>
         </p>
             <input type="submit" value="Upload"/>
 
